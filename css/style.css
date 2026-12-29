@@ -79,3 +79,6 @@ nav a:active,nav a[aria-current],.foot a:active,summary:active{color:var(--gold)
 @media(max-width:700px){nav span{display:flex;flex-wrap:wrap}}
 .float .btn{box-shadow:0 0 0 3px var(--gold),0 0 12px 3px #ffcc00aa}
 @media(max-width:700px){.search{padding-left:14px}.search button{padding:11px 14px}}
+.hero video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+#fields{border:0;padding:0;min-width:0}#fields:disabled{opacity:.45}
+#who{margin-bottom:10px}#gbtn{margin-bottom:16px;min-height:40px}
