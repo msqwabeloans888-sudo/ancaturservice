@@ -1,4 +1,4 @@
-const GOOGLE_CLIENT_ID=''; /* paste your Google OAuth Client ID between the quotes */
+const GOOGLE_CLIENT_ID=''; /1053502161034-25q8m4uktnmfjmme40bm5k5lpvel93b8.apps.googleusercontent.com/
 let user=null;
 function googleFailed(){who.textContent='Google sign-in could not load. Check your connection and refresh the page.'}
 function googleReady(){
