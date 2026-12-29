@@ -5,10 +5,11 @@ a.oninput=d.oninput=link;link();
 
 
 const WARD_EMAIL=''; /* put the councillor's email address between the quotes */
-const pages=['about','service','community','report','contact'];
+const pages=['about','service','community','report','contact','jobs'];
 function show(){const h=location.hash.slice(1),p=pages.includes(h)?h:'';
 document.querySelectorAll('.hero,[data-home]').forEach(e=>e.hidden=!!p);
 pages.forEach(id=>document.getElementById(id).hidden=id!==p);
+document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+(p||'home')));
 requestAnimationFrame(()=>scrollTo({top:0,behavior:'instant'}))}
 addEventListener('hashchange',show);show();
 const fb=document.getElementById('fb'),drop=()=>fb.classList.add('open');
@@ -25,3 +26,5 @@ function play(){clearTimeout(t);slides.forEach((x,i)=>{x.classList.toggle('on',i
 const x=slides[n],next=()=>{n=(n+1)%slides.length;play()};
 if(x.play){x.currentTime=0;x.onended=next;x.play().catch(()=>t=setTimeout(next,4000))}else t=setTimeout(next,4000)}
 if(still){n=1;slides[1].classList.add('on')}else play();
+
+document.addEventListener('touchstart',()=>{},{passive:true});
