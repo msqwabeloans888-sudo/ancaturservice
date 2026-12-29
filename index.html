@@ -35,7 +35,22 @@ html:has(.road[open]){overflow:hidden}
 .rend{text-align:center;margin:26px 0 18px;font:800 1.15rem/1.5 Unbounded,Arial,sans-serif}.rend span{color:var(--gold);display:block}
 .rback{display:block;width:100%}
 @media(prefers-reduced-motion:reduce){.fill{transition:none}.fill::after{animation:none}}
-</style></head><body><nav><b><a href="#home"><img src="assets/images/logo.png" alt="Unathi Q. Kuwane, Ward 63, City of Ekurhuleni"></a></b><p class="type"><span class="sr">Together we move mountains. Truth and unity is what we need. Nkosi Sikelel’ iAfrika.</span><i id="typed" aria-hidden="true"></i></p><span><a href="#home">Home</a><a href="#about">About</a><a href="#service">Service</a><a href="#community">Community</a><a href="#report">Report</a><a href="#contact">Contact</a></span></nav>
+
+.burger{display:none}
+@media(max-width:700px){
+nav{flex-wrap:wrap;gap:0 10px}
+nav .type{flex:1 1 0}
+.burger{display:flex;flex:none;flex-direction:column;justify-content:center;gap:5px;width:46px;height:46px;padding:0 11px;border:0;border-radius:12px;background:var(--gold);cursor:pointer}
+.burger i{display:block;height:3px;border-radius:3px;background:#000;transition:transform .2s,opacity .2s}
+.open .burger i:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.open .burger i:nth-child(2){opacity:0}
+.open .burger i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+nav>span{display:none;width:100%;max-height:70vh;overflow:auto}
+nav.open>span{display:flex;flex-direction:column;flex-wrap:nowrap;padding-top:6px}
+nav.open>span a{margin:0;padding:11px 4px;font-size:1.05rem;border-top:1px solid #ffffff30}
+}
+@media(max-width:360px){.float{flex-wrap:wrap;row-gap:10px;padding-top:4px;padding-bottom:6px}}
+</style></head><body><nav><b><a href="#home"><img src="assets/images/logo.png" alt="Unathi Q. Kuwane, Ward 63, City of Ekurhuleni"></a></b><p class="type"><span class="sr">Together we move mountains. Truth and unity is what we need. Nkosi Sikelel’ iAfrika.</span><i id="typed" aria-hidden="true"></i></p><button type="button" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button><span id="menu"><a href="#home">Home</a><a href="#about">About</a><a href="#service">Service</a><a href="#community">Community</a><a href="#report">Report</a><a href="#contact">Contact</a></span></nav>
 <header class="hero"><h1 class="sr">Unathi Q. Kuwane, ANC councillor for Ward 63. Together we cross a brighter future.</h1>
 <video autoplay muted loop playsinline poster="assets/images/hero.jpg" aria-label="Councillor Kuwane helping a learner up, with residents walking up a golden path above the township. Service, development, progress."><source src="assets/videos/hero.mp4" type="video/mp4"></video>
 <div class="float"><a class="btn g" href="#report">Report a problem</a><a class="btn k" href="#service">How we help</a><a class="btn v" href="#contact">Contact us</a><a class="btn w" href="#jobs">Jobs</a></div></header>
@@ -90,6 +105,16 @@ box.onclick=e=>{if(e.target===box)box.close()};
 /* The phone's Back button also closes the window. */
 box.onclose=()=>{if(history.state&&history.state.road)history.back()};
 addEventListener('popstate',()=>{if(box.open&&!(history.state&&history.state.road))box.close()});
+})();
+</script>
+<script>
+(()=>{
+const nav=document.querySelector('nav'),btn=nav.querySelector('.burger');
+const set=o=>{nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o)};
+btn.onclick=()=>set(!nav.classList.contains('open'));
+document.addEventListener('click',e=>{if(!nav.contains(e.target)||e.target.closest('nav a'))set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+addEventListener('hashchange',()=>set(false));
 })();
 </script>
 </body></html>
