@@ -82,3 +82,8 @@ nav a:active,nav a[aria-current],.foot a:active,summary:active{color:var(--gold)
 .hero video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 #fields{border:0;padding:0;min-width:0}#fields:disabled{opacity:.45}
 #who{margin-bottom:10px}#gbtn{margin-bottom:16px;min-height:40px}
+.type{flex:1 1 220px;min-width:0;white-space:nowrap;overflow:hidden;font:500 clamp(.7rem,3.2vw,1rem)/1.6 Unbounded,Arial,sans-serif}
+nav .type span.sr{position:absolute}
+#typed{font-style:normal}#typed::after{content:"|";margin-left:2px;color:var(--gold);animation:blink .9s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+nav{background:#000000e6}
